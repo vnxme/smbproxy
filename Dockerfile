@@ -15,7 +15,7 @@ RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache
 	CGO_ENABLED=0 GOOS="${TARGETOS}" GOARCH="${TARGETARCH}" GOARM="${TARGETVARIANT#v}" \
 	go build -trimpath -ldflags "-s -w${VERSION:+ -X main.version=${VERSION}}" -o /smbproxy .
 
-FROM alpine:3.24
+FROM alpine:3.25
 
 RUN apk add --no-cache tzdata
 
